@@ -1,0 +1,18 @@
+У репозиторії лише один файл module-info.java, бо при завантаженні через браузер в один каталог файли з однаковою назвою не можуть лежати поруч без перезапису — тож завантажений пізніше файл затирає попередній.
+
+order.processing/src/main/java/module-info.java:
+module order.processing {
+    requires java.base;
+    requires transitive order.storage;
+
+    exports org.example.processing;
+}
+
+order.threading/src/main/java/module-info.java:
+module order.threading {
+    requires java.base;
+    requires order.storage;
+    requires order.processing;
+
+    exports org.example.threading;
+}
